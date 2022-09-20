@@ -94,6 +94,76 @@ python3 add_to_team_drive.py -d SharedTeamDriveSrcID
 ```
 ------
 
+# Deploying on VPS
+
+**IMPORTANT NOTES**:
+1. You must set `SERVER_PORT` variable to `80` or any other port you want to use.
+2. To clear the container (this will not affect on the image):
+```
+sudo docker container prune
+```
+3. To delete the images:
+```
+sudo docker image prune -a
+```
+4. Check the number of processing units of your machine with `nproc` cmd and times it by 4, then edit `AsyncIOThreadsCount` in qBittorrent.conf.
+5. You can add `CONFIG_FILE_URL` variable using docker and docker-compose, google it.
+
+------
+
+## Deploying on VPS Using Docker
+- Clone this repo:
+```
+git clone https://github.com/weebzone/WZML mirrorbot/ && cd mirrorbot
+```
+- Start Docker daemon (SKIP if already running):
+```
+sudo dockerd
+```
+- Build Docker image:
+```
+sudo docker build . -t mirror-bot
+```
+- Run the image:
+```
+sudo docker run -p 80:80 mirror-bot
+```
+- To stop the image:
+```
+sudo docker ps
+```
+```
+sudo docker stop id
+```
+
+----
+
+## Deploying on VPS Using docker-compose
+
+**NOTE**: If you want to use port other than 80, change it in [docker-compose.yml](https://github.com/anasty17/weebzone/WZML/blob/master/docker-compose.yml) also.
+
+```
+sudo apt install docker-compose
+```
+- Build and run Docker image:
+```
+sudo docker-compose up
+```
+- After editing files with nano for example (nano start.sh):
+```
+sudo docker-compose up --build
+```
+- To stop the image:
+```
+sudo docker-compose stop
+```
+- To run the image:
+```
+sudo docker-compose start
+```
+
+------
+
 # Heroku Deploy
 
 **Important Notes**
@@ -111,7 +181,7 @@ python3 add_to_team_drive.py -d SharedTeamDriveSrcID
 
 - Clone this repo:
 ```
-git clone https://github.com/codewithweeb/mirror-with-weeb mirrorbot/ && cd mirrorbot
+git clone https://github.com/weebzone/WZML mirrorbot/ && cd mirrorbot
 ```
 - Switch to heroku branch
   - **NOTE**: Don't commit changes in master branch. If you have committed your changes in master branch and after that you switched to heroku branch, the new added files(private files) will `NOT` appear in heroku branch.
