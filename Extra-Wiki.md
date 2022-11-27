@@ -15,12 +15,12 @@ qbzipleech - Leech torrent and upload as zip using qb
 qbunzipleech - Leech torrent and extract using qb
 clone - Copy file/folder to Drive
 count - Count file/folder of Drive
-watch - Mirror yt-dlp supported link
-zipwatch - Mirror yt-dlp supported link as zip
-leechwatch - Leech through yt-dlp supported link
-leechzipwatch - Leech yt-dlp support link as zip
-leechset - Leech settings
-setthumb - Set thumbnail
+ytdl - Mirror yt-dlp supported link
+ytdlzip - Mirror yt-dlp supported link as zip
+ytdlleech - Leech through yt-dlp supported link
+ytdlzipleech - Leech yt-dlp support link as zip
+usetting - Users settings
+bsetting - Bot Settings
 status - Get Mirror Status message
 rsslist - List all subscribed rss feed info
 rssget - Get specific No. of links from specific rss feed
@@ -33,6 +33,8 @@ cancel - Cancel a task
 cancelall - Cancel all tasks
 del - Delete file/folder from Drive
 log - Get the Bot Log
+imdb - search Movie/Tv show
+anime - search Anime
 speedtest - Get server speedtest
 mediainfo - Get information of media files
 hash - Get Hash of telegram files
@@ -61,8 +63,15 @@ help - All cmds with description
 ------
 
 ## Generate Database
+**1. Using MongoDB** For `master` branch
+- Go to `https://mongodb.com/` and sign-up.
+- Create Shared Cluster.
+- Press on `Database` under `Deployment` Header, your created cluster will be there.
+- Press on connect, choose `Allow Access From Anywhere` and press on `Add IP Address` without editing the ip, then create user.
+- After creating user press on `Choose a connection`, then press on `Connect your application`. Choose `Driver` **python** and `version` **3.6 or later**.
+- 7. Copy your `connection string` and replace `<password>` with the password of your user, then press close.
 
-**1. Using Railway**
+**2. Using Railway**
 - Go to [railway](https://railway.app) and create account
 - Start new project
 - Press on `Provision PostgreSQL`
@@ -70,10 +79,10 @@ help - All cmds with description
 - Go to `Connect` column
 - Copy `Postgres Connection URL` and fill `DATABASE_URL` variable with it
 
-**2. Using Heroku PostgreSQL**
+**3. Using Heroku PostgreSQL**
 <p><a href="https://dev.to/prisma/how-to-setup-a-free-postgresql-database-on-heroku-1dc1"> <img src="https://img.shields.io/badge/See%20Dev.to-black?style=for-the-badge&logo=dev.to" width="160""/></a></p>
 
-**3. Using ElephantSQL**
+**4. Using ElephantSQL**
 - Go to [elephantsql](https://elephantsql.com) and create account
 - Hit `Create New Instance`
 - Follow the further instructions in the screen
@@ -86,10 +95,16 @@ help - All cmds with description
 ------
 
 ## Multi Search IDs
-To use list from multi TD/folder. Run driveid.py in your terminal and follow it. It will generate **drive_folder** file or u can simply create `drive_folder` file in working directory and fill it, check below format:
+To use list from multi TD/folder. Run driveid.py in your terminal and follow it. It will generate **list_drives.txt** file or u can simply create `list_drives.txt` file in working directory and fill it, check below format:
 ```
-MyTdName folderID/tdID IndexLink(if available)
-MyTdName2 folderID/tdID IndexLink(if available)
+DriveName folderID/tdID or `root` IndexLink(if available)
+DriveName folderID/tdID or `root` IndexLink(if available)
+```
+
+Example:
+```
+TD1 root https://example.dev
+TD2 0AO1JDB1t3i5jUk9PVA https://example.dev
 ```
 -----
 
@@ -104,7 +119,7 @@ machine host login username password my_password
 ```
 Example:
 ```
-machine instagram login anas.tayyar password mypassword
+machine instagram login karan.adhikari password mypassword
 ```
 **Instagram Note**: You must login even if you want to download public posts and after first try you must confirm that this was you logged in from different ip(you can confirm from phone app).
 
@@ -115,6 +130,8 @@ Using Aria2c you can also use built in feature from bot with or without username
 machine example.workers.dev password index_password
 ```
 Where host is the name of extractor (eg. instagram, Twitch). Multiple accounts of different hosts can be added each separated by a new line.
+
+-----
 
 -----
 
