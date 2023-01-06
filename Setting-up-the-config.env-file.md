@@ -29,7 +29,7 @@ Remove the first line saying:
 - `INDEX_URL` : Index Url not end with `\` Refer to https://gitlab.com/GoogleDriveIndex/Google-Drive-Index.
 - `STATUS_LIMIT` : Limit the no. of tasks shown in status message with buttons. NOTE: limit must be is `2` tasks if `PICS` enable.
 - `STOP_DUPLICATE` : Bot will check file in Drive, if it is present in Drive, downloading or cloning will be stopped. (NOTE: File will be checked using filename not file hash, so this feature is not perfect yet). Default is `False`.
-- `CMD_PREFIX` : commands index number. This number will added at the end all commands.
+- `CMD_SUFFIX` : commands index number. This number will added at the end all commands.
 - `UPTOBOX_TOKEN` : Uptobox token to mirror uptobox links. Get it from [Uptobox Premium Account](https://uptobox.com/my_account).
 - `TORRENT_TIMEOUT` : Timeout of dead torrents downloading with qBittorrent and Aria2c in seconds.
 - `EXTENSION_FILTER` : File extensions that won't upload/clone. Separate them by space.
